@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - AcadTrack</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>AcadTrack</span>
+            </div>
+            <button class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-link active" data-section="dashboard">
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-link" data-section="profile">
+                <i class="fas fa-user"></i><span>Profile</span>
+            </a>
+            <a href="#" class="nav-link" data-section="subjects">
+                <i class="fas fa-book"></i><span>Subjects</span>
+            </a>
+            <a href="#" class="nav-link" data-section="marks">
+                <i class="fas fa-pen"></i><span>Marks</span>
+            </a>
+            <a href="#" class="nav-link" data-section="attendance">
+                <i class="fas fa-clock"></i><span>Attendance</span>
+            </a>
+            <a href="#" class="nav-link" data-section="assignments">
+                <i class="fas fa-tasks"></i><span>Assignments</span>
+            </a>
+            <a href="#" class="nav-link" data-section="performance">
+                <i class="fas fa-chart-bar"></i><span>Performance</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i><span>Dark Mode</span>
+            </button>
+            <button class="theme-toggle logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content" id="mainContent">
+        <header class="topbar">
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="search-bar">
+                <i class="fas fa-search"></i>
+                <input type="text" id="globalSearch" placeholder="Search subjects, assignments...">
+            </div>
+            <div class="topbar-right">
+                <div class="notification-bell" id="notificationBell">
+                    <i class="fas fa-bell"></i>
+                    <span class="badge" id="notifBadge">0</span>
+                </div>
+                <div class="user-info-top">
+                    <span class="user-name-top" id="topbarName">Student</span>
+                </div>
+                <div class="user-avatar" id="topbarAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <div class="content-area">
+            <!-- DASHBOARD -->
+            <section class="section active" id="section-dashboard">
+                <div class="section-header">
+                    <h1><i class="fas fa-th-large"></i> Academic Dashboard</h1>
+                    <p class="greeting" id="greetingText">Welcome back!</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card stat-blue">
+                        <div class="stat-icon"><i class="fas fa-book"></i></div>
+                        <div class="stat-info"><h3 id="totalSubjects">0</h3><p>Subjects</p></div>
+                    </div>
+                    <div class="stat-card stat-green">
+                        <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                        <div class="stat-info"><h3 id="overallPercentage">0%</h3><p>Percentage</p></div>
+                    </div>
+                    <div class="stat-card stat-purple">
+                        <div class="stat-icon"><i class="fas fa-trophy"></i></div>
+                        <div class="stat-info"><h3 id="overallCGPA">0.00</h3><p>CGPA</p></div>
+                    </div>
+                    <div class="stat-card stat-orange">
+                        <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                        <div class="stat-info"><h3 id="overallAttendance">0%</h3><p>Attendance</p></div>
+                    </div>
+                    <div class="stat-card stat-red">
+                        <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                        <div class="stat-info"><h3 id="assignmentCompletion">0%</h3><p>Assignments Done</p></div>
+                    </div>
+                    <div class="stat-card stat-teal">
+                        <div class="stat-icon"><i class="fas fa-star"></i></div>
+                        <div class="stat-info"><h3 id="topGrade">-</h3><p>Top Grade</p></div>
+                    </div>
+                </div>
+                <div class="charts-row">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Subject-wise Marks</h3>
+                        <canvas id="marksChart"></canvas>
+                        <p class="no-data-msg" id="marksChartMsg">Add subjects and marks to see chart</p>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-line"></i> Attendance Overview</h3>
+                        <canvas id="attendanceChart"></canvas>
+                        <p class="no-data-msg" id="attendanceChartMsg">Add attendance data to see chart</p>
+                    </div>
+                </div>
+                <div class="chart-card full-width">
+                    <h3><i class="fas fa-chart-area"></i> Overall Academic Progress</h3>
+                    <canvas id="progressChart"></canvas>
+                    <p class="no-data-msg" id="progressChartMsg">Add data to see progress</p>
+                </div>
+                <div class="chart-card full-width">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div class="activity-list" id="activityList">
+                        <p class="no-data-msg">No recent activity</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROFILE -->
+            <section class="section" id="section-profile">
+                <div class="section-header">
+                    <h1><i class="fas fa-user"></i> Student Profile</h1>
+                </div>
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">
+                            <img id="profileImage" src="" alt="Profile" style="display:none;">
+                            <i class="fas fa-user-graduate" id="profileIcon"></i>
+                            <label class="avatar-upload" for="avatarInput">
+                                <i class="fas fa-camera"></i>
+                            </label>
+                            <input type="file" id="avatarInput" accept="image/*" hidden>
+                        </div>
+                        <form class="profile-form" id="profileForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-user"></i> Full Name</label>
+                                    <input type="text" id="studentName" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-id-card"></i> Roll Number</label>
+                                    <input type="text" id="rollNumber" placeholder="Enter roll number" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-envelope"></i> Email</label>
+                                    <input type="email" id="studentEmail" placeholder="Enter email">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-phone"></i> Phone</label>
+                                    <input type="tel" id="studentPhone" placeholder="Enter phone number">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-university"></i> College/University</label>
+                                    <input type="text" id="collegeName" placeholder="Enter college name">
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-code-branch"></i> Branch/Department</label>
+                                    <input type="text" id="branch" placeholder="Enter branch">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-layer-group"></i> Semester</label>
+                                    <select id="semester">
+                                        <option value="">Select Semester</option>
+                                        <option value="1">1st Semester</option>
+                                        <option value="2">2nd Semester</option>
+                                        <option value="3">3rd Semester</option>
+                                        <option value="4">4th Semester</option>
+                                        <option value="5">5th Semester</option>
+                                        <option value="6">6th Semester</option>
+                                        <option value="7">7th Semester</option>
+                                        <option value="8">8th Semester</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Academic Year</label>
+                                    <input type="text" id="academicYear" placeholder="e.g., 2024-2025">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-save"></i> Save Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SUBJECTS -->
+            <section class="section" id="section-subjects">
+                <div class="section-header">
+                    <h1><i class="fas fa-book"></i> Manage Subjects</h1>
+                    <button class="btn btn-primary" id="addSubjectBtn">
+                        <i class="fas fa-plus"></i> Add Subject
+                    </button>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-filter">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="subjectSearch" placeholder="Search subjects...">
+                    </div>
+                    <select id="subjectFilter">
+                        <option value="all">All Subjects</option>
+                        <option value="theory">Theory</option>
+                        <option value="practical">Practical</option>
+                        <option value="elective">Elective</option>
+                    </select>
+                    <select id="subjectSort">
+                        <option value="name">Sort by Name</option>
+                        <option value="credits">Sort by Credits</option>
+                        <option value="marks">Sort by Marks</option>
+                    </select>
+                </div>
+                <div class="subjects-grid" id="subjectsGrid">
+                    <div class="empty-state" id="noSubjects">
+                        <i class="fas fa-book-open"></i>
+                        <h3>No Subjects Added</h3>
+                        <p>Click "Add Subject" to get started</p>
+                    </div>
+                </div>
+                <div class="modal-overlay" id="subjectModal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h2 id="subjectModalTitle"><i class="fas fa-book"></i> Add Subject</h2>
+                            <button class="modal-close" id="closeSubjectModal"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form id="subjectForm">
+                            <input type="hidden" id="editSubjectId">
+                            <div class="form-group">
+                                <label>Subject Name</label>
+                                <input type="text" id="subjectName" placeholder="e.g., Mathematics" required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Subject Code</label>
+                                    <input type="text" id="subjectCode" placeholder="e.g., MTH101">
+                                </div>
+                                <div class="form-group">
+                                    <label>Credits</label>
+                                    <input type="number" id="subjectCredits" min="1" max="10" placeholder="e.g., 4" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Type</label>
+                                    <select id="subjectType">
+                                        <option value="theory">Theory</option>
+                                        <option value="practical">Practical</option>
+                                        <option value="elective">Elective</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Max Marks</label>
+                                    <input type="number" id="maxMarks" value="100" min="1" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Teacher Name</label>
+                                <input type="text" id="teacherName" placeholder="e.g., Dr. Smith">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-save"></i> Save Subject
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MARKS -->
+            <section class="section" id="section-marks">
+                <div class="section-header">
+                    <h1><i class="fas fa-pen"></i> Enter Marks</h1>
+                </div>
+                <div class="marks-container">
+                    <div class="marks-entry-card">
+                        <form id="marksForm">
+                            <div class="form-group">
+                                <label>Select Subject</label>
+                                <select id="marksSubject" required>
+                                    <option value="">Choose a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Exam Type</label>
+                                    <select id="examType" required>
+                                        <option value="internal1">Internal 1</option>
+                                        <option value="internal2">Internal 2</option>
+                                        <option value="midterm">Midterm</option>
+                                        <option value="final">Final Exam</option>
+                                        <option value="assignment">Assignment</option>
+                                        <option value="practical">Practical</option>
+                                        <option value="quiz">Quiz</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Marks Obtained</label>
+                                    <input type="number" id="marksObtained" min="0" placeholder="Enter marks" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Out of (Max Marks)</label>
+                                <input type="number" id="marksOutOf" min="1" value="100" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-save"></i> Save Marks
+                            </button>
+                        </form>
+                    </div>
+                    <div class="marks-table-card">
+                        <h3><i class="fas fa-table"></i> Marks Record</h3>
+                        <div class="table-responsive">
+                            <table class="data-table" id="marksTable">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Exam</th>
+                                        <th>Marks</th>
+                                        <th>Percentage</th>
+                                        <th>Grade</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="marksTableBody">
+                                    <tr class="empty-row"><td colspan="6">No marks entered yet</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="cgpa-card">
+                        <h3><i class="fas fa-calculator"></i> CGPA &amp; Percentage Calculator</h3>
+                        <div class="cgpa-display">
+                            <div class="cgpa-item">
+                                <span class="cgpa-label">Overall Percentage</span>
+                                <span class="cgpa-value" id="calcPercentage">0%</span>
+                            </div>
+                            <div class="cgpa-item">
+                                <span class="cgpa-label">CGPA (10 Scale)</span>
+                                <span class="cgpa-value" id="calcCGPA">0.00</span>
+                            </div>
+                            <div class="cgpa-item">
+                                <span class="cgpa-label">Overall Grade</span>
+                                <span class="cgpa-value" id="calcGrade">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ATTENDANCE -->
+            <section class="section" id="section-attendance">
+                <div class="section-header">
+                    <h1><i class="fas fa-clock"></i> Track Attendance</h1>
+                </div>
+                <div class="attendance-container">
+                    <div class="attendance-entry-card">
+                        <form id="attendanceForm">
+                            <div class="form-group">
+                                <label>Select Subject</label>
+                                <select id="attendanceSubject" required>
+                                    <option value="">Choose a subject</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Date</label>
+                                    <input type="date" id="attendanceDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Status</label>
+                                    <select id="attendanceStatus" required>
+                                        <option value="present">Present</option>
+                                        <option value="absent">Absent</option>
+                                        <option value="late">Late</option>
+                                        <option value="excused">Excused</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-save"></i> Mark Attendance
+                            </button>
+                        </form>
+                        <div class="quick-attendance">
+                            <h4><i class="fas fa-bolt"></i> Quick Mark Today</h4>
+                            <div class="quick-attendance-list" id="quickAttendanceList">
+                                <p class="no-data-msg">Add subjects first</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="attendance-summary-card">
+                        <h3><i class="fas fa-chart-pie"></i> Attendance Summary</h3>
+                        <div class="attendance-grid" id="attendanceSummaryGrid">
+                            <p class="no-data-msg">No attendance data</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ASSIGNMENTS -->
+            <section class="section" id="section-assignments">
+                <div class="section-header">
+                    <h1><i class="fas fa-tasks"></i> Track Assignments</h1>
+                    <button class="btn btn-primary" id="addAssignmentBtn">
+                        <i class="fas fa-plus"></i> Add Assignment
+                    </button>
+                </div>
+                <div class="filter-bar">
+                    <div class="search-filter">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="assignmentSearch" placeholder="Search assignments...">
+                    </div>
+                    <select id="assignmentFilter">
+                        <option value="all">All</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                        <option value="overdue">Overdue</option>
+                    </select>
+                </div>
+                <div class="assignments-list" id="assignmentsList">
+                    <div class="empty-state" id="noAssignments">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>No Assignments</h3>
+                        <p>Click "Add Assignment" to add one</p>
+                    </div>
+                </div>
+                <div class="modal-overlay" id="assignmentModal">
+                    <div class="modal">
+                        <div class="modal-header">
+                            <h2 id="assignmentModalTitle"><i class="fas fa-tasks"></i> Add Assignment</h2>
+                            <button class="modal-close" id="closeAssignmentModal"><i class="fas fa-times"></i></button>
+                        </div>
+                        <form id="assignmentForm">
+                            <input type="hidden" id="editAssignmentId">
+                            <div class="form-group">
+                                <label>Assignment Title</label>
+                                <input type="text" id="assignmentTitle" placeholder="Enter title" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Subject</label>
+                                <select id="assignmentSubject" required>
+                                    <option value="">Choose subject</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Due Date</label>
+                                    <input type="date" id="assignmentDueDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Priority</label>
+                                    <select id="assignmentPriority">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="assignmentDescription" rows="3" placeholder="Enter description"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">
+                                <i class="fas fa-save"></i> Save Assignment
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PERFORMANCE -->
+            <section class="section" id="section-performance">
+                <div class="section-header">
+                    <h1><i class="fas fa-chart-bar"></i> Performance Analysis</h1>
+                </div>
+                <div class="performance-container">
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-bar"></i> Subject-wise Performance</h3>
+                        <canvas id="subjectPerformanceChart"></canvas>
+                        <p class="no-data-msg" id="perfChartMsg">Add marks to see performance</p>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-spider"></i> Skills Radar</h3>
+                        <canvas id="radarChart"></canvas>
+                        <p class="no-data-msg" id="radarChartMsg">Need at least 3 subjects with marks</p>
+                    </div>
+                    <div class="chart-card">
+                        <h3><i class="fas fa-chart-pie"></i> Grade Distribution</h3>
+                        <canvas id="gradeDistChart"></canvas>
+                        <p class="no-data-msg" id="gradeDistMsg">Add marks to see distribution</p>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h3><i class="fas fa-table"></i> Detailed Performance Report</h3>
+                        <div class="table-responsive">
+                            <table class="data-table" id="performanceTable">
+                                <thead>
+                                    <tr>
+                                        <th>Subject</th>
+                                        <th>Credits</th>
+                                        <th>Avg Marks</th>
+                                        <th>Percentage</th>
+                                        <th>Grade</th>
+                                        <th>Grade Points</th>
+                                        <th>Attendance</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="performanceTableBody">
+                                    <tr class="empty-row"><td colspan="8">No performance data available</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <div class="toast-container" id="toastContainer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
